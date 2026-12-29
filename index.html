@@ -46,7 +46,7 @@ svg.s{width:1em;height:1em;fill:currentColor;vertical-align:-.12em}
 header{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--deep);box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax)}
 h1{font:400 30px/1 Oranienbaum,Georgia,serif;margin:0 auto 0 0}
 h1 small{display:block;font:500 14px/1.1 "Alegreya Sans",system-ui,sans-serif;min-height:1.100em}
-header button{background:var(--mid);padding:6px 16px}#bSnd{width:48px;padding:0;display:grid;place-items:center}#bSnd svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#bSnd .off{display:none}.mute #bSnd .on{display:none}.mute #bSnd .off{display:inline}
+header button{background:var(--mid);padding:6px 16px}#bSnd,#bChat{width:48px;padding:0;display:grid;place-items:center;flex:none;position:relative}#unread{position:absolute;right:-4px;top:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--red);font:800 14px/22px 'Alegreya Sans',system-ui,sans-serif;padding:0 5px}#bSnd svg,#bChat svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#bSnd .off{display:none}.mute #bSnd .on{display:none}.mute #bSnd .off{display:inline}
 #opp{display:flex;justify-content:center;gap:6px;padding:12px 10px 4px}
 .pl{flex:1 1 0;max-width:130px;background:var(--mid);border-radius:14px;padding:8px 4px;text-align:center;line-height:1.2}
 .pl.on{background:var(--sand);color:var(--ink)}
@@ -60,7 +60,7 @@ header button{background:var(--mid);padding:6px 16px}#bSnd{width:48px;padding:0;
 .fan em{font:400 24px/1 Oranienbaum,serif;margin-left:6px}
 </style>
 <div id="app">
-<header><h1>108<small id="mode"></small></h1><button id="bSnd" aria-label="Звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4.500V5L8 9.500z"/><path class="on" d="M16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/><path class="off" d="m17 9.500 5 5m0-5-5 5"/></svg></button><button id="bMenu">Меню</button></header>
+<header><h1>108<small id="mode"></small></h1><button id="bSnd" aria-label="Звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4.500V5L8 9.500z"/><path class="on" d="M16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/><path class="off" d="m17 9.500 5 5m0-5-5 5"/></svg></button><button id="bChat" aria-label="Чат стола" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12.500h5"/></svg><i id="unread" hidden></i></button><button id="bMenu">Меню</button></header>
 <section id="opp" aria-label="Соперники"></section>
 
 <style>
@@ -149,6 +149,10 @@ table{width:100%;border-collapse:collapse}th{font-size:14px;text-align:right}td{
 .lab{display:block;font-weight:700;margin:0 0 6px}#who{list-style:none;margin:0 0 14px;padding:0}#who li{padding:8px 0;border-top:1px solid var(--line);font-weight:700}#who small{font-weight:500;margin-left:8px;font-size:15px}
 #link{overflow-wrap:anywhere;background:var(--tint);border-radius:12px;padding:10px 14px;-webkit-user-select:text;user-select:text}#onSt{font-weight:700;color:var(--mid)}
 .seg.four{grid-template-columns:repeat(4,1fr)}.seg.three{grid-template-columns:repeat(3,1fr)}.seg .sw{height:64px;font-size:15px;color:#fff;align-items:end;padding-bottom:6px}.seg .sw:has(:checked){outline:4px solid var(--ink);outline-offset:-1px}
+#dChat{margin-top:12px}#chTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}#chTop h2{margin:0}#chTurn{width:100%;margin-bottom:10px}
+#msgs{height:min(38vh,320px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;-webkit-user-select:text;user-select:text}#msgs p{margin:0;max-width:85%;align-self:flex-start;background:var(--tint);border-radius:14px 14px 14px 4px;padding:7px 12px;overflow-wrap:anywhere}#msgs p b{display:block;font-size:14px;color:var(--mid)}#msgs p.me{align-self:flex-end;background:var(--mid);color:#fff;border-radius:14px 14px 4px 14px}#msgs .none{background:none;align-self:center;margin:auto;text-align:center}
+#quick{display:flex;gap:6px;overflow-x:auto;padding:10px 0}#quick button{flex:none;background:var(--sand);padding:6px 14px;font-weight:700}#fChat{display:flex;gap:8px}#fChat .txt{flex:1}#fChat button{flex:none;padding:8px 14px}
+.bub{position:fixed;z-index:8;max-width:min(230px,70vw);background:var(--paper);color:var(--ink);border-radius:14px;padding:7px 12px;font-size:16px;font-weight:700;line-height:1.200;overflow-wrap:anywhere;box-shadow:0 5px 16px #0006;pointer-events:none;animation:pop .3s ease-out}.bub small{display:block;font-size:13px;color:var(--mid)}
 [hidden]{display:none!important}
 </style>
 <dialog id="dMenu"><div id="fan3" aria-hidden="true"></div><h2>108</h2><div class="stack"><button class="go" id="bNew">Играть с ботами</button><button class="alt" id="bOnline">Играть онлайн</button><button class="lite" id="bRules">Правила</button><button class="lite" id="bLook">Оформление и звук</button><button class="lite" id="bClose">Вернуться к игре</button></div></dialog>
@@ -163,10 +167,14 @@ table{width:100%;border-collapse:collapse}th{font-size:14px;text-align:right}td{
 <dialog id="dOnline"><h2>Игра онлайн</h2><p id="onSt" role="status" hidden></p>
 <div id="vIdle"><label class="lab" for="nick">Твоё имя за столом</label><input class="txt" id="nick" maxlength="12" autocomplete="nickname"><p id="onHelp" style="margin-top:10px"></p>
 <div class="stack"><button class="go" id="bJoin">Сесть за стол</button><div id="codeBox"><label class="lab" for="code">Код стола, если есть</label><input class="txt" id="code" maxlength="6" autocapitalize="none" autocomplete="off" spellcheck="false"></div><button class="alt" id="bHost">Создать стол</button><button class="lite" id="bOnBack">Назад</button></div></div>
-<div id="vHost"><p id="inv"></p><p id="link"></p><button class="lite" id="bCopy" style="width:100%;margin-bottom:14px">Скопировать ссылку</button><b>За столом</b><ul id="who"></ul><div id="slot"></div><p>Свободные места займут боты. Не закрывай эту страницу: игра идёт на твоём устройстве. Если кто-то думает больше минуты, за него ходит бот.</p>
+<div id="vHost"><p id="inv"></p><p id="link"></p><button class="lite" id="bCopy" style="width:100%;margin-bottom:14px">Скопировать ссылку</button><b>За столом</b><ul id="who"></ul><button class="lite" data-chat style="width:100%;margin-bottom:14px">Чат стола</button><div id="slot"></div><p>Свободные места займут боты. Не закрывай эту страницу: игра идёт на твоём устройстве. Если кто-то думает больше минуты, за него ходит бот.</p>
 <div class="btns"><button class="lite" id="bStop">Закрыть стол</button><button class="go" id="bDeal">Раздать карты</button></div></div>
-<div id="vWait"><p id="waitT"></p><b>За столом</b><ul id="who2" style="list-style:none;padding:0"></ul><div class="btns"><button class="lite" id="bLeave">Выйти из-за стола</button><button class="go" id="bWaitOk">К игре</button></div></div>
+<div id="vWait"><p id="waitT"></p><b>За столом</b><ul id="who2" style="list-style:none;padding:0"></ul><button class="lite" data-chat style="width:100%">Чат стола</button><div class="btns"><button class="lite" id="bLeave">Выйти из-за стола</button><button class="go" id="bWaitOk">К игре</button></div></div>
 </dialog>
+
+<dialog id="dChat"><div id="chTop"><h2>Чат стола</h2><button class="lite" id="bChatX">Закрыть</button></div><button class="go" id="chTurn" hidden>Твой ход, вернуться к столу</button>
+<div id="msgs" role="log" aria-live="polite"></div><div id="quick"></div>
+<form id="fChat"><input class="txt" id="chIn" maxlength="120" placeholder="Сообщение" aria-label="Сообщение" autocomplete="off" enterkeyhint="send"><button class="go" id="chGo">Отправить</button></form></dialog>
 
 <dialog id="dStart"><form method="dialog" id="fStart">
 <h2>Играть с ботами</h2>
@@ -414,7 +422,7 @@ let AC=null;
 function tone(f,at,d,v=.14,type='sine',to){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
 function hiss(at,d,f,v){const n=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=AC.createBufferSource(),q=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;q.Q.value=.8;g.gain.value=v;s.connect(q).connect(g).connect(AC.destination);s.start(AC.currentTime+at)}
 const SND={card:()=>{hiss(0,.07,1900,.7);tone(170,0,.08,.16,'sine',80)},draw:()=>hiss(0,.13,3600,.35),hit:()=>{tone(220,.05,.16,.12,'triangle',150);tone(165,.2,.24,.12,'triangle',90)},
- dabbe:()=>{tone(98,0,1.1,.16,'sawtooth',46);tone(104,0,1.1,.1,'sawtooth',49)},one:()=>{tone(880,0,.13,.13,'triangle');tone(880,.18,.2,.13,'triangle')},turn:()=>{tone(587,0,.12,.09);tone(784,.1,.2,.09)},
+ dabbe:()=>{tone(98,0,1.1,.16,'sawtooth',46);tone(104,0,1.1,.1,'sawtooth',49)},one:()=>{tone(880,0,.13,.13,'triangle');tone(880,.18,.2,.13,'triangle')},msg:()=>{tone(1047,0,.09,.07);tone(1319,.07,.12,.06)},turn:()=>{tone(587,0,.12,.09);tone(784,.1,.2,.09)},
  win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.3,.12,'triangle')),lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,i*.17,.32,.12,'triangle')),end:()=>{tone(523,0,.2,.09);tone(392,.16,.3,.09)}};
 const play=(n,at=0)=>{if(look.s&&AC&&AC.state==='running')setTimeout(()=>{try{SND[n]()}catch(e){}},at)};
 addEventListener('pointerdown',()=>{try{AC??=new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}},true);
@@ -423,7 +431,7 @@ $('dLook').addEventListener('change',e=>{const x=e.target;if(x.name==='tb')look.
 $('bSnd').onclick=()=>{look.s=!look.s;dress();play('card',30)};
 
 /* ---------- стол ---------- */
-function save(){if(!G)return;if(client())return;if(NET)store.set(NKEY,{role:'host',kind:NET.kind,code:NET.code,name:NET.name,at:Date.now(),G});else store.set(KEY,G)}
+function save(){if(!G)return;if(client())return;if(NET)store.set(NKEY,{role:'host',kind:NET.kind,code:NET.code,name:NET.name,at:Date.now(),G,chat:NET.chat.slice(-30)});else store.set(KEY,G)}
 function plural(n){const a=n%10,b=n%100;return a===1&&b!==11?'карта':a>1&&a<5&&(b<12||b>14)?'карты':'карт'}
 const nm=i=>i===ME?'Ты':G.players[i]?.name;
 const line=l=>typeof l==='string'?esc(l):l.i===ME?'Ты '+esc(l.b+l.r):esc((G.players[l.i]?.name??l.p)+' '+l.a+l.r);
@@ -448,7 +456,8 @@ function render(){
  $('want').hidden=!G.suit;if(G.suit){$('want').innerHTML=sv(G.suit);$('want').className=red(G.suit)?'r':'';$('want').title='Заказана масть: '+SN[G.suit]}
  $('dir').style.visibility=n>2?'':'hidden';$('dir').lastElementChild.style.transform=G.dir<0?'scaleX(-1)':'';
  $('log').innerHTML=G.log.slice(-3).map(t=>`<p>${line(t)}</p>`).join('');
- $('mode').textContent=(MODE[G.opt.mode]||'')+(NET?', онлайн':'');
+ $('mode').textContent=(MODE[G.opt.mode]||'');
+ $('chTurn').hidden=!my;
  const [a,b]=hint(),dis=NET?.wait?'disabled':'';let bt='';
  const btn=(k,t,c='alt',d=dis)=>`<button class="${c}" data-a="${k}" ${d}>${t}</button>`;
  if(my){if(G.phase==='play')bt=G.drawn?btn('pass','Пропустить'):btn('draw','Взять карту');
@@ -552,7 +561,7 @@ $('bNext').onclick=()=>{$('dEnd').close();if(!client()&&G?.phase==='end'){G.deal
 function open(id){for(const d of document.querySelectorAll('dialog[open]'))d.close();if(!NET)clearTimeout(timer);$('bClose').hidden=!G;$(id).showModal()}
 // Без сети окна ставят игру на паузу; по сети она идёт дальше
 function resume(){if(anyOpen())return;if(!G&&!NET)return open('dMenu');if(!G)return online();NET?prompts():step()}
-for(const d of ['dMenu','dStart','dRules','dLook','dOnline'])$(d).addEventListener('close',()=>setTimeout(resume,0));
+for(const d of ['dMenu','dStart','dRules','dLook','dOnline','dChat'])$(d).addEventListener('close',()=>setTimeout(resume,0));
 $('bMenu').onclick=()=>{$('bClose').hidden=!G;open('dMenu')};$('bClose').onclick=()=>$('dMenu').close();
 $('bNew').onclick=()=>{$('slot0').append($('setup'));open('dStart')};$('bBack').onclick=()=>open('dMenu');
 $('bLook').onclick=()=>open('dLook');$('bLookOk').onclick=()=>$('dLook').close();
@@ -583,6 +592,7 @@ function view(seat){const end=G.phase==='end',ids=a=>a.map(c=>c.id).join(' ');
 const lobby=()=>({t:'l',sid:NET.sid,p:[NET.name,...[...NET.who.values()].filter(w=>w.on).map(w=>w.name)]});
 function publish(){if(host())NET.send()}
 function recv(d){if(!client()||!d||typeof d!=='object')return;NET.seen=Date.now();lost('');
+ if(d.t==='c')return chatIn(d.m);
  if(d.t==='l'){if(G){G=null;for(const x of document.querySelectorAll('dialog[open]'))x.close()}NET.lobby=(d.p||[]).slice(0,12).map(clean);online();return}
  if(d.t!=='g'||!Array.isArray(d.p)||d.p.length<2||d.p.length>6)return;
  const y=d.y>=0?d.y:d.p.findIndex(p=>p.u===uid);
@@ -595,6 +605,35 @@ function recv(d){if(!client()||!d||typeof d!=='object')return;NET.seen=Date.now(
  if(first&&$('dOnline').open)$('dOnline').close();
  if(same){G.ev=[];render()}else step()}
 
+/* ---------- чат ----------
+ Гость прикладывает к себе последние 3 своих сообщения, ведущий ставит им номера и рассылает всем. Повторы отсеиваются по номеру. */
+const line1=t=>String(t??'').replace(/[\p{C}\p{Zl}\p{Zp}]/gu,' ').replace(/\s+/g,' ').trim().slice(0,120);
+const QUICK=['Хороший ход!','Ха-ха','Ну за что?','Быстрее!','Беру карты','Реванш?','Спасибо за игру'];
+let unread=0,stamp=0;const sent=new Set(store.get('game108sent')||[]);
+$('quick').innerHTML=QUICK.map(q=>`<button type="button">${q}</button>`).join('');
+function post(name,t,o,s){const N=NET,k=Math.max(Date.now(),(N.chat.at(-1)?.k||0)+1),m={k,n:name,t,o,s};N.chat=[...N.chat,m].slice(-60);heard([m]);N.sendChat();if(G)save()}
+function chatSend(t){t=line1(t);if(!t||!NET)return;stamp=Math.max(Date.now(),stamp+1);sent.add(stamp);store.set('game108sent',[...sent].slice(-60));
+ if(host())post(NET.name,t,stamp,0);else{NET.out=[...(NET.out||[]),{n:stamp,t}].slice(-3);NET.push()}}
+function chatIn(list){if(!client()||!Array.isArray(list))return;const old=NET.ck==null,ck=NET.ck||0;
+ const add=list.slice(-30).filter(m=>m&&typeof m.k==='number'&&m.k>ck).map(m=>({k:m.k,n:clean(m.n),t:line1(m.t),o:m.o,s:typeof m.s==='number'?m.s:-1}));
+ NET.ck=add.reduce((a,m)=>Math.max(a,m.k),ck);if(!add.length)return;NET.chat=[...NET.chat,...add].slice(-60);heard(old?[]:add)}
+function heard(ms){const other=ms.filter(m=>!sent.has(m.o));for(const m of other)if(!$('dChat').open)bubble(m);
+ if(other.length){play('msg');if(!$('dChat').open)unread+=other.length}chatDraw()}
+function bubble(m){const seat=G&&m.s>=0&&m.s!==ME?document.querySelector(`.pl[data-i="${m.s}"]`):null;
+ for(const x of document.querySelectorAll('.bub'))if(x.dataset.s===String(m.s))x.remove();
+ if(anyOpen())return;const x=document.createElement('div');x.className='bub';x.dataset.s=m.s;x.innerHTML=`<small>${esc(m.n)}</small>${esc(m.t)}`;document.body.append(x);
+ const R=(seat||$('mid')).getBoundingClientRect();x.style.top=(seat?R.bottom+6:R.top+10)+'px';x.style.left=Math.max(8,Math.min(innerWidth-x.offsetWidth-8,R.left+R.width/2-x.offsetWidth/2))+'px';
+ setTimeout(()=>x.remove(),6000)}
+function chatDraw(){$('bChat').hidden=!NET;$('unread').hidden=!unread;$('unread').textContent=unread>9?'9+':unread;$('bChat').setAttribute('aria-label','Чат стола'+(unread?', новых: '+unread:''));
+ for(const b of document.querySelectorAll('[data-chat]'))b.textContent='Чат стола'+(unread?' ('+unread+')':'');
+ if(!NET||!$('dChat').open)return;const L=$('msgs');
+ L.innerHTML=NET.chat.map(m=>sent.has(m.o)?`<p class="me">${esc(m.t)}</p>`:`<p><b>${esc(m.n)}</b>${esc(m.t)}</p>`).join('')||'<p class="none">Пока тихо. Напиши первым.</p>';L.scrollTop=L.scrollHeight}
+function chatOpen(){if(!NET)return;open('dChat');unread=0;for(const x of document.querySelectorAll('.bub'))x.remove();$('chTurn').hidden=!mine();chatDraw()}
+$('bChat').onclick=chatOpen;for(const b of document.querySelectorAll('[data-chat]'))b.onclick=chatOpen;
+$('bChatX').onclick=$('chTurn').onclick=()=>$('dChat').close();
+$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)chatSend(b.textContent)});
+$('fChat').addEventListener('submit',e=>{e.preventDefault();chatSend($('chIn').value);$('chIn').value='';$('chIn').focus()});
+
 const seatOf=u=>G?G.players.findIndex(p=>p.uid===u):-1;
 function sit(w){let i=seatOf(w.u);if(i<0){i=G.players.findIndex(p=>p.bot);if(i<0)return;Object.assign(G.players[i],{bot:false,uid:w.u,name:w.name})}
  const p=G.players[i],back=!p.on;p.on=true;if(back&&G.turn===i)drive();return back}
@@ -604,6 +643,7 @@ function guest(u,j){if(!host()||typeof u!=='string')return;u=u.slice(0,40);let w
  if(!w.on){w.on=news=true}
  if(G&&sit(w))news=true;
  if(news)changed();
+ if(Array.isArray(j.m))for(const m of j.m.slice(-3)){if(!m||typeof m.n!=='number'||m.n<=(w.mn||0))continue;w.mn=m.n;const t=line1(m.t);if(t&&!NET.chat.some(x=>x.o===m.n))post(w.name,t,m.n,seatOf(u))}
  const c=j.c;if(c&&typeof c==='object'&&c.n>w.n){w.n=c.n;const i=seatOf(u);if(G&&i>0&&c.sq===G.sq)apply(i,c.a,c.x)}}
 function offline(u){const w=NET?.who?.get(u);if(!w||!w.on)return;w.on=false;const i=seatOf(u);if(i>0){G.players[i].on=false;if(G.turn===i)drive()}changed()}
 function changed(){render();save();publish();if($('dOnline').open)online()}
@@ -612,9 +652,10 @@ const peerLib=()=>window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=do
 const PO=()=>window.PEER_OPTS||{};
 function peerHost(N){N.conns=new Map();
  N.send=()=>{for(const[u,c]of N.conns)if(c.open)c.send(G?view(seatOf(u)):lobby())};
+ N.sendChat=()=>{for(const c of N.conns.values())if(c.open)c.send({t:'c',m:N.chat.slice(-10)})};
  const go=()=>{if(NET!==N)return;const p=N.peer=new Peer('g108-'+N.code,PO());
   p.on('open',()=>say(''));
-  p.on('connection',c=>{let u=null;c.on('data',d=>{if(NET!==N||!d||typeof d.u!=='string')return;u=d.u.slice(0,40);const fresh=N.conns.get(u)!==c;N.conns.set(u,c);c.seen=Date.now();guest(u,d);if(d.bye)return N.conns.delete(u);if(fresh)c.send(G?view(seatOf(u)):lobby());else c.send({t:'k'})});
+  p.on('connection',c=>{let u=null;c.on('data',d=>{if(NET!==N||!d||typeof d.u!=='string')return;u=d.u.slice(0,40);const fresh=N.conns.get(u)!==c;N.conns.set(u,c);c.seen=Date.now();guest(u,d);if(d.bye)return N.conns.delete(u);if(fresh){c.send(G?view(seatOf(u)):lobby());c.send({t:'c',m:N.chat.slice(-30)})}else c.send({t:'k'})});
    c.on('close',()=>{if(u&&N.conns.get(u)===c){N.conns.delete(u);if(NET===N)offline(u)}})});
   p.on('disconnected',()=>setTimeout(()=>{if(NET===N&&N.peer===p&&!p.destroyed)p.reconnect()},2000));
   p.on('error',e=>{if(e.type==='unavailable-id'){p.destroy();setTimeout(go,3000);say('Возвращаю стол, подожди несколько секунд')}else if(e.type!=='peer-unavailable'){say('Сервер связи не отвечает, пробую ещё');if(p.destroyed)setTimeout(go,4000)}})};
@@ -622,7 +663,7 @@ function peerHost(N){N.conns=new Map();
  N.tick=setInterval(()=>{for(const[u,c]of N.conns)if(Date.now()-c.seen>16000){N.conns.delete(u);c.close();offline(u)}},4000);
  N.stop=()=>N.peer?.destroy()}
 function peerJoin(N){
- N.push=()=>{if(N.conn?.open)N.conn.send({u:uid,n:N.name,c:N.cmd||null})};
+ N.push=()=>{if(N.conn?.open)N.conn.send({u:uid,n:N.name,c:N.cmd||null,m:N.out||[]})};
  const go=()=>{if(NET!==N)return;const old=N.peer;N.peer=null;old?.destroy();const p=N.peer=new Peer(PO());N.seen=Date.now();
   const again=t=>{if(NET!==N||N.peer!==p)return;const m=t==='peer-unavailable'?'Стол не найден. Ведущий должен держать страницу открытой. Пробую ещё':'Нет связи с ведущим, переподключаюсь';say(m);if(G)lost(m);clearTimeout(N.re);N.re=setTimeout(go,3000)};N.again=again;
   p.on('open',()=>{const c=N.conn=p.connect('g108-'+N.code,{reliable:true});c.on('open',()=>{say('');lost('');N.push()});c.on('data',d=>{N.seen=Date.now();recv(d)});c.on('close',()=>again())});
@@ -630,13 +671,13 @@ function peerJoin(N){
  say('Подключаюсь к столу');peerLib().then(go,()=>say('Не загрузилась библиотека связи. Проверь интернет и обнови страницу.'));
  N.tick=setInterval(()=>{N.push();if(N.seen&&Date.now()-N.seen>16000)N.again?.()},5000);
  N.stop=()=>{try{N.conn?.send({u:uid,bye:1})}catch(e){}setTimeout(()=>N.peer?.destroy(),300)}}
-function roomHostUp(N){N.send=()=>room?.presence({host:N.name,st:G?view(null):lobby()}).catch(()=>say('Не получилось отправить ход, пробую ещё'));
- N.stop=()=>room?.presence({host:null,st:null}).catch(()=>{});N.send();onRoom(room.peers())}
-function roomJoin(N){N.push=()=>room?.presence({j:{u:uid,n:N.name,c:N.cmd||null}}).catch(()=>{});
+function roomHostUp(N){N.send=()=>{const o={host:N.name,st:G?view(null):lobby(),ch:N.chat.slice(-10)},size=()=>new TextEncoder().encode(JSON.stringify(o)).length;while(o.ch.length&&size()>3900)o.ch=o.ch.slice(1);return room?.presence(o).catch(()=>say('Не получилось отправить ход, пробую ещё'))};N.sendChat=N.send;
+ N.stop=()=>room?.presence({host:null,st:null,ch:null}).catch(()=>{});N.send();onRoom(room.peers())}
+function roomJoin(N){N.push=()=>room?.presence({j:{u:uid,n:N.name,c:N.cmd||null,m:N.out||[]}}).catch(()=>{});
  N.stop=()=>room?.presence({j:{u:uid,bye:1}}).catch(()=>{});N.push();onRoom(room.peers())}
 function onRoom(ps){const h=ps.find(p=>!p.sameTab&&p.kind==='viewer'&&typeof p.presence.host==='string'),nu=h&&!roomHost;roomHost=h||null;
  if(host()&&NET.kind==='room'){const on=new Set();for(const p of ps){const j=p.presence.j;if(!p.sameTab&&j&&typeof j.u==='string'){if(!j.bye)on.add(j.u.slice(0,40));if(!j.bye||NET.who.has(j.u))guest(j.u,j)}}for(const u of [...NET.who.keys()])if(!on.has(u))offline(u);return}
- if(client()){if(h){if(NET.last!==h.presence.st){NET.last=h.presence.st;recv(JSON.parse(JSON.stringify(h.presence.st??null)))}}else{const m='Ведущий не в сети, жду его';say(m);if(G)lost(m)}return}
+ if(client()){if(h){if(NET.last!==h.presence.st){NET.last=h.presence.st;recv(JSON.parse(JSON.stringify(h.presence.st??null)))}if(NET&&NET.lch!==h.presence.ch){NET.lch=h.presence.ch;chatIn(JSON.parse(JSON.stringify(h.presence.ch??[])))}}else{const m='Ведущий не в сети, жду его';say(m);if(G)lost(m)}return}
  if(nu){if(!G)online();else toast(clean(h.presence.host)+' собирает стол онлайн: Меню, Играть онлайн')}
  if($('dOnline').open)online()}
 if(KIND==='room')Promise.resolve(window.claude.use('room')).catch(()=>null).then(x=>{room=x;roomState=x?'ok':'no';
@@ -645,12 +686,12 @@ if(KIND==='room')Promise.resolve(window.claude.use('room')).catch(()=>null).then
 
 let pending=null;
 function start(role,s){leave();const name=clean(s.name)||'Игрок';store.set('game108name',name);G=null;ME=0;
- const N=NET={role,kind:KIND,name,code:s.code||newCode(),sid:s.sid||newCode(),who:new Map(),wait:false};
+ const N=NET={role,kind:KIND,name,code:s.code||newCode(),sid:s.sid||newCode(),who:new Map(),wait:false,chat:Array.isArray(s.chat)?s.chat:[]};
  if(role==='host'){if(s.G?.players){G=Game.load(s.G);G.ev=[];G.players.forEach(p=>{if(p.uid)p.on=false})}
   KIND==='room'?roomHostUp(N):peerHost(N);if(G)step()}
  else{store.set(NKEY,{role,kind:KIND,code:N.code,name,at:Date.now()});KIND==='room'?roomJoin(N):peerJoin(N)}
- if(!G)online()}
-function leave(){if(!NET)return;const N=NET;NET=null;clearTimeout(timer);clearInterval(N.tick);clearTimeout(N.re);N.stop?.();store.set(NKEY,null);G=null;ME=0;lost('');say('')}
+ if(!G)online();chatDraw()}
+function leave(){if(!NET)return;const N=NET;NET=null;clearTimeout(timer);clearInterval(N.tick);clearTimeout(N.re);N.stop?.();store.set(NKEY,null);G=null;ME=0;unread=0;lost('');say('');for(const x of document.querySelectorAll('.bub'))x.remove();chatDraw()}
 function online(){const role=NET?.role;$('vIdle').hidden=!!role;$('vHost').hidden=role!=='host';$('vWait').hidden=role!=='client';
  const li=(a,you)=>a.map((n,i)=>`<li>${esc(n)}${i===0?'<small>ведущий</small>':''}${n===you&&i?'<small>это ты</small>':''}</li>`).join('');
  if(!role){if(!$('nick').value)$('nick').value=store.get('game108name')||'';
@@ -661,7 +702,7 @@ function online(){const role=NET?.role;$('vIdle').hidden=!!role;$('vHost').hidde
   $('inv').textContent=KIND==='peer'?(location.protocol==='file:'?'Страница открыта из файла, поэтому ссылка у друзей не сработает. Выложи файл на хостинг.':'Отправь друзьям ссылку. Код стола: '+NET.code):'Пригласи друзей по email через «Share» и отправь им ссылку. Они входят в Claude и садятся за стол.';
   const p=lobby().p;$('who').innerHTML=li(p);$('slot').append($('setup'));$('slot').hidden=!!G;$('bDeal').textContent=G?'К игре':'Раздать карты'}
  if(role==='client'){$('who2').innerHTML=li(NET.lobby||[],NET.name);$('bWaitOk').hidden=!G;$('waitT').textContent=NET.full?'За столом нет свободных мест. Как только место освободится, ты сядешь автоматически.':G?'Ты за столом.':NET.lobby?'Ты за столом. Ждём, когда ведущий раздаст карты.':'Ищу стол.'}
- if(!$('dOnline').open)open('dOnline')}
+ if(!$('dOnline').open&&!(NET&&$('dChat').open))open('dOnline')}
 $('dOnline').addEventListener('cancel',e=>{if(NET&&!G)e.preventDefault()});
 $('bOnline').onclick=()=>online();$('bOnBack').onclick=()=>open('dMenu');
 $('bHost').onclick=()=>{if(!clean($('nick').value))return say('Напиши имя, чтобы друзья тебя узнали');say('');start('host',{name:$('nick').value})};
