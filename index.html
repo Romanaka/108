@@ -209,7 +209,7 @@ table{width:100%;border-collapse:collapse}th{font-size:14px;text-align:right}td{
 <h3>Режимы и счёт</h3>
 <p><b>Однокарточная:</b> кон заканчивается, как только кто-то остался без карт. Остальные записывают очки за свои карты.</p>
 <p><b>Обычный:</b> кто остался без карт, выходит из кона и ждёт. Кон идёт, пока с картами не останется один игрок, и очки записывает только он.</p>
-<p>Сбросил последнюю карту, и ты сразу свободен: перевести штраф обратно на тебя уже нельзя. В «Однокарточной» кон на этом останавливается, но штраф последней карты работает: следующий берёт карты, а перевести штраф или ответить на него уже нельзя. Если последней была 4 буби, следующий ещё выкладывает буби или добирает карты, но выложенное уже не срабатывает. Исключение: восьмёрка, её нужно покрыть.</p>
+<p>Сбросил последнюю карту, и ты сразу свободен: перевести штраф обратно на тебя уже нельзя. В «Однокарточной» кон на этом останавливается, но штраф последней карты работает: следующий берёт карты, а перевести штраф или ответить на него уже нельзя. Если последней была 4 буби, следующий ещё выкладывает буби или добирает карты, но восьмёрку, легшую последней, нужно покрыть, а на 6 и 7 следующий отвечает или берёт карты. После этого кон заканчивается. Исключение: восьмёрка, её нужно покрыть.</p>
 <p>Очки считаются за карты на руках: девятка 0, остальные карты с цифрами по номиналу, <span id="vals"></span>.</p>
 <p>Если последней сбросить даму, со счёта снимается 20 очков, а за даму пик 40. Счёт может стать отрицательным.</p>
 <p>Если последней сбросить Даббе, следующий вытягивает карту из колоды, и её цена вычитается у того, кто сбросил Даббе. Если кон закончился, а Даббе осталась на руках, вместо неё в счёт идёт цена случайной карты из колоды.</p>
@@ -271,6 +271,7 @@ class Game{
  at(k){return this.next(this.turn,k)}
  enter(i,phase,pend=null){Object.assign(this,{turn:i,phase,pend,drawn:false,carry:fresh()})}
  go(i){this.enter(i,'play');
+  if(this.stop!=null)return this.finish();
   const gone=this.players.filter(p=>!p.out&&!p.hand.length);
   if(gone.length){if(this.opt.mode==='one')return this.finish();
    gone.forEach(p=>{p.out=true;this.say(this.players.indexOf(p),'выходит','выходишь',' из кона без карт')});
@@ -307,14 +308,17 @@ class Game{
    if(c&&is(c,'XC')){this.dir*=-1;hit(this.next(),3)}
    if(c&&is(c,'4D')){this.enter(this.at(k.off),'four');return true}}
   this.finish();return true}
+ // Кон кончается после ответа на финальную 4 буби, но сначала следующий отвечает на 6/7 или берёт карты
+ closeOut(){if(!this.carry.n)return this.finish();this.players[this.stop].out=true;const k=this.carry;this.charge(this.target(),k.n,k.ranks,false)}
  lay(c){
   const P=this.phase==='attack'?this.pend:null,i=this.turn;this.put(c);this.warn();
+  if(this.stop!=null&&this.phase==='cover'){this.say(i,'кроет','кроешь',': '+cardName(c));if(c.r!=='8'){this.effect(c);this.closeOut()}return true}
   if(P){const n=this.next();
    if(P.ranks.includes(c.r)){const w=c.r==='6'?1:2,N=this.opt.stack?P.n+w:w;this.say(i,'отвечает','отвечаешь',': '+cardName(c)+', штраф +'+N);if(this.leave(c,N))return true;this.charge(n,N,[c.r],false)}
    else{this.say(i,'переводит','переводишь',' штраф +'+P.n+': '+cardName(c));if(this.leave(c,P.n))return true;this.enter(n,'attack',{n:P.n,pass:c.r==='3'?'2C':null,ranks:[]})}
    return true}
   this.say(i,'кладёт','кладёшь',': '+cardName(c));if(this.leave(c))return true;
-  if(c.r==='Q'){if(this.me.hand.length)this.phase='suit';else this.done()}
+  if(c.r==='Q')this.phase='suit';
   else if(c.r==='8')this.phase='cover';
   else if(is(c,'KS')||is(c,'XH')){this.settle();this.enter(this.target(),'attack',{n:c.r==='K'?5:6,pass:c.r==='K'?'3S':'3H',ranks:[]})}
   else if(c.r==='W'){this.settle();this.enter(this.target(),'pick');if(!this.refill())this.go(this.turn)}
@@ -342,7 +346,7 @@ class Game{
   cs.forEach(c=>{this.put(c);this.effect(c)});if(cs.length&&'QW'.includes(this.top.r))this.suit='D';
   const m=4-cs.length;if(m)this.give(i,m);this.warn();
   this.say(i,cs.length?'выкладывает':'берёт',cs.length?'выкладываешь':'берёшь',cs.length?': '+cs.map(cardName).join(', ')+(m?'; добор '+m:''):' 4');
-  if(this.stop!=null){this.finish();return true}
+  if(this.stop!=null){if(cs.length&&this.top.r==='8')this.phase='cover';else this.closeOut();return true}
   if(this.leave())return true;
   if(cs.length&&this.top.r==='8')this.phase='cover';else this.done();return true}
  // Даббе на руках в конце кона: вместо неё в счёт идёт случайная карта из колоды
@@ -466,7 +470,7 @@ function render(){
   if(G.phase==='four'){const k=sel.size;bt=btn('four',k?'Выложить '+k+(k<4?', взять '+(4-k):''):'Взять 4','go',G.fourOk([...sel])?dis:'disabled')}
   if(G.phase==='pick')bt=btn('pick','Выбрать карту','go');
   if(G.phase==='suit')bt=btn('suit','Выбрать масть','go')}
- if(you?.out&&G.phase!=='end'&&!G.rush&&!NET)bt=btn('rush','Доиграть быстро');
+ if(!my&&you?.out&&G.phase!=='end'&&!G.rush&&!NET)bt=btn('rush','Доиграть быстро');
  if(G.phase==='end')bt=btn('end','Итоги кона','go','');
  $('act').innerHTML=`<p><b>${esc(a)}</b><small>${esc(b||'Очки: '+(you?.score|0)+', проигрышей: '+(you?.losses|0))}</small></p>${bt}`;
  const hand=[...(you?.hand||[])].sort((x,y)=>'SHCDW'.indexOf(x.s)-'SHCDW'.indexOf(y.s)||'2345678910JQKAX'.indexOf(x.r)-'2345678910JQKAX'.indexOf(y.r));
